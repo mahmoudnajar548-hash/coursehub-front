@@ -1,0 +1,20 @@
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>{{ title }}</h1>
+      <p>Online Course Platform</p>
+    </div>
+    <nav class="nav">
+      <a routerLink="/courses" routerLinkActive="active">Courses</a>
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/instructors" routerLinkActive="active">Instructors</a>
+      <a routerLink="/students" routerLinkActive="active">Students</a>
+      <a routerLink="/enrollments" routerLinkActive="active">Enrollments</a>
+      <a routerLink="/reviews" routerLinkActive="active">Reviews</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

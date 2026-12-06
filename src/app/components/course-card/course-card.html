@@ -1,0 +1,19 @@
+<div class="card" [ngClass]="course.level.toLowerCase()">
+  <div class="card-header">
+    <h3>{{ course.title | uppercase }}</h3>
+    <span class="badge">{{ course.level }}</span>
+  </div>
+  <p class="desc">{{ course.description | truncate:80 }}</p>
+  <p><strong>Category:</strong> {{ course.category?.name }}</p>
+  <p><strong>Instructor:</strong> {{ course.instructor?.firstName }} {{ course.instructor?.lastName }}</p>
+  <p><strong>Price:</strong> {{ course.price | currency:'USD' }}</p>
+  <p><strong>Duration:</strong> {{ course.durationHours }} h</p>
+  <p class="hint" *ngIf="changeMessage">{{ changeMessage }}</p>
+
+  <div class="actions">
+    <button type="button" class="btn" (click)="onSelect()">Select</button>
+    <a class="btn secondary" [routerLink]="['/courses', course.id]">Details</a>
+    <a class="btn secondary" [routerLink]="['/courses/edit', course.id]">Edit</a>
+    <button type="button" class="btn danger" (click)="onDelete()">Delete</button>
+  </div>
+</div>

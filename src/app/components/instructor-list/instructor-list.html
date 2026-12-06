@@ -1,0 +1,27 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Instructors</h2>
+    <a class="btn" routerLink="/instructors/add">Add Instructor</a>
+  </div>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <table class="table" *ngIf="instructors.length > 0">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Bio</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let instructor of instructors">
+        <td>{{ instructor.id }}</td>
+        <td>{{ instructor.firstName }} {{ instructor.lastName }}</td>
+        <td>{{ instructor.email }}</td>
+        <td>{{ instructor.bio }}</td>
+        <td class="actions">
+          <a class="btn small" [routerLink]="['/instructors', instructor.id]">Details</a>
+          <a class="btn small secondary" [routerLink]="['/instructors/edit', instructor.id]">Edit</a>
+          <button class="btn small danger" (click)="deleteInstructor(instructor.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="instructors.length === 0 && !errorMessage">No instructors found.</p>
+</div>

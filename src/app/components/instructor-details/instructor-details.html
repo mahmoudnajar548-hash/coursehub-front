@@ -1,0 +1,15 @@
+<div class="page" *ngIf="instructor">
+  <h2>Instructor Details</h2>
+  <div class="detail-card">
+    <p><strong>ID:</strong> {{ instructor.id }}</p>
+    <p><strong>Name:</strong> {{ instructor.firstName }} {{ instructor.lastName }}</p>
+    <p><strong>Email:</strong> {{ instructor.email }}</p>
+    <p><strong>Bio:</strong> {{ instructor.bio }}</p>
+    <p *ngIf="revenue"><strong>Total revenue:</strong> {{ revenue.totalRevenue | currency:'USD' }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn" [routerLink]="['/instructors/edit', instructor.id]">Edit</a>
+    <a class="btn secondary" routerLink="/instructors">Back to list</a>
+  </div>
+</div>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

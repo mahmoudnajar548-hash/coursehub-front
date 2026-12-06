@@ -1,0 +1,26 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Reviews</h2>
+    <a class="btn" routerLink="/reviews/add">Add Review</a>
+  </div>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <table class="table" *ngIf="reviews.length > 0">
+    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Rating</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let r of reviews">
+        <td>{{ r.id }}</td>
+        <td>{{ r.student?.fullName }}</td>
+        <td>{{ r.course?.title }}</td>
+        <td>{{ r.rating }}/5</td>
+        <td>{{ r.comment | truncate:50 }}</td>
+        <td>{{ r.createdAt | date:'short' }}</td>
+        <td class="actions">
+          <a class="btn small secondary" [routerLink]="['/reviews/edit', r.id]">Edit</a>
+          <button class="btn small danger" (click)="deleteReview(r.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="reviews.length === 0 && !errorMessage">No reviews found.</p>
+</div>

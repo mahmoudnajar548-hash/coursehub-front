@@ -1,0 +1,25 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Students</h2>
+    <a class="btn" routerLink="/students/add">Add Student</a>
+  </div>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <table class="table" *ngIf="students.length > 0">
+    <thead><tr><th>ID</th><th>Full name</th><th>Email</th><th>Birth date</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.id }}</td>
+        <td>{{ student.fullName }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.birthDate | date:'mediumDate' }}</td>
+        <td class="actions">
+          <a class="btn small" [routerLink]="['/students', student.id]">Details</a>
+          <a class="btn small secondary" [routerLink]="['/students/edit', student.id]">Edit</a>
+          <button class="btn small danger" (click)="deleteStudent(student.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="students.length === 0 && !errorMessage">No students found.</p>
+</div>

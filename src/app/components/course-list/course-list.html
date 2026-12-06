@@ -1,0 +1,34 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Courses</h2>
+    <a class="btn" routerLink="/courses/add">Add Course</a>
+  </div>
+
+  <div class="search-row">
+    <div>
+      <label>Keyword</label>
+      <input type="text" [(ngModel)]="searchKeyword" placeholder="Search by title">
+    </div>
+    <div>
+      <label>Max price</label>
+      <input type="number" [(ngModel)]="maxPrice">
+    </div>
+    <button class="btn" (click)="search()">Search</button>
+    <button class="btn secondary" (click)="reset()">Reset</button>
+  </div>
+
+  <p class="info" *ngIf="selectedCourseTitle">Selected course (from child component): <strong>{{ selectedCourseTitle }}</strong></p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <div class="cards" *ngIf="courses.length > 0">
+    <app-course-card
+      *ngFor="let c of courses"
+      [course]="c"
+      (deleteCourse)="onDeleteCourse($event)"
+      (selectCourse)="onSelectCourse($event)">
+    </app-course-card>
+  </div>
+
+  <p *ngIf="courses.length === 0 && !errorMessage">No courses found.</p>
+</div>

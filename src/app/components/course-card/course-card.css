@@ -1,0 +1,19 @@
+.card {
+  background: white;
+  border: 1px solid #dbe3ee;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.card-header { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.card-header h3 { margin: 0; font-size: 18px; color: #1e3a5f; }
+.badge { background: #e5eefb; color: #1e3a5f; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.desc { color: #4b5563; min-height: 40px; }
+.hint { color: #0f766e; font-size: 13px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btn { border: none; background: #1e3a5f; color: white; padding: 8px 10px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn.secondary { background: #64748b; }
+.btn.danger { background: #dc2626; }
+.beginner { border-left: 6px solid #16a34a; }
+.intermediate { border-left: 6px solid #f59e0b; }
+.advanced { border-left: 6px solid #dc2626; }

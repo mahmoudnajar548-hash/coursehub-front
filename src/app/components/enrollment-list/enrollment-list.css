@@ -1,0 +1,4 @@
+@import '../shared-list.css';
+.active { color: #1d4ed8; font-weight: bold; }
+.completed { color: #166534; font-weight: bold; }
+.cancelled { color: #dc2626; font-weight: bold; }

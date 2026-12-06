@@ -1,0 +1,28 @@
+<div class="page" *ngIf="student">
+  <h2>Student Details</h2>
+  <div class="detail-card">
+    <p><strong>ID:</strong> {{ student.id }}</p>
+    <p><strong>Full name:</strong> {{ student.fullName }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Birth date:</strong> {{ student.birthDate | date:'mediumDate' }}</p>
+  </div>
+
+  <h3>Enrollments</h3>
+  <table class="table" *ngIf="enrollments.length > 0">
+    <thead><tr><th>Course</th><th>Progress</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of enrollments">
+        <td>{{ e.course?.title }}</td>
+        <td>{{ e.progress }}%</td>
+        <td>{{ e.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="enrollments.length === 0">No enrollments for this student.</p>
+
+  <div class="actions">
+    <a class="btn" [routerLink]="['/students/edit', student.id]">Edit</a>
+    <a class="btn secondary" routerLink="/students">Back to list</a>
+  </div>
+</div>
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>

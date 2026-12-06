@@ -1,0 +1,45 @@
+<div class="page">
+  <h2>{{ isEditMode ? 'Edit Course' : 'Add Course' }}</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="form">
+    <label>Title</label>
+    <input type="text" formControlName="title">
+    <div class="field-error" *ngIf="courseForm.get('title')?.invalid && courseForm.get('title')?.touched">Title is required (3 to 150 characters).</div>
+
+    <label>Description</label>
+    <textarea formControlName="description" rows="3"></textarea>
+
+    <label>Price</label>
+    <input type="number" formControlName="price" min="0" step="0.01">
+    <div class="field-error" *ngIf="courseForm.get('price')?.invalid && courseForm.get('price')?.touched">Price is required and cannot be negative.</div>
+
+    <label>Duration (hours)</label>
+    <input type="number" formControlName="durationHours" min="1">
+    <div class="field-error" *ngIf="courseForm.get('durationHours')?.invalid && courseForm.get('durationHours')?.touched">Duration must be at least 1 hour.</div>
+
+    <label>Level</label>
+    <select formControlName="level">
+      <option *ngFor="let level of levels" [value]="level">{{ level }}</option>
+    </select>
+
+    <label>Category</label>
+    <select formControlName="categoryId">
+      <option [ngValue]="null">-- Select a category --</option>
+      <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+    </select>
+    <div class="field-error" *ngIf="courseForm.get('categoryId')?.invalid && courseForm.get('categoryId')?.touched">Category is required.</div>
+
+    <label>Instructor</label>
+    <select formControlName="instructorId">
+      <option [ngValue]="null">-- Select an instructor --</option>
+      <option *ngFor="let instructor of instructors" [ngValue]="instructor.id">{{ instructor.firstName }} {{ instructor.lastName }}</option>
+    </select>
+    <div class="field-error" *ngIf="courseForm.get('instructorId')?.invalid && courseForm.get('instructorId')?.touched">Instructor is required.</div>
+
+    <div class="actions">
+      <button type="submit" class="btn" [disabled]="courseForm.invalid">{{ isEditMode ? 'Update' : 'Create' }}</button>
+      <a class="btn secondary" routerLink="/courses">Cancel</a>
+    </div>
+  </form>
+</div>

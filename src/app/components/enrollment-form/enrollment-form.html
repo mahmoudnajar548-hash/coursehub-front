@@ -1,0 +1,36 @@
+<div class="page">
+  <h2>{{ isEditMode ? 'Edit Enrollment' : 'Add Enrollment' }}</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()" class="form">
+    <label>Student</label>
+    <select formControlName="studentId">
+      <option [ngValue]="null">-- Select a student --</option>
+      <option *ngFor="let s of students" [ngValue]="s.id">{{ s.fullName }}</option>
+    </select>
+    <div class="field-error" *ngIf="enrollmentForm.get('studentId')?.invalid && enrollmentForm.get('studentId')?.touched">Student is required.</div>
+
+    <label>Course</label>
+    <select formControlName="courseId">
+      <option [ngValue]="null">-- Select a course --</option>
+      <option *ngFor="let c of courses" [ngValue]="c.id">{{ c.title }}</option>
+    </select>
+    <div class="field-error" *ngIf="enrollmentForm.get('courseId')?.invalid && enrollmentForm.get('courseId')?.touched">Course is required.</div>
+
+    <div *ngIf="isEditMode">
+      <label>Progress (0-100)</label>
+      <input type="number" formControlName="progress" min="0" max="100">
+      <div class="field-error" *ngIf="enrollmentForm.get('progress')?.invalid && enrollmentForm.get('progress')?.touched">Progress must be between 0 and 100.</div>
+
+      <label>Status</label>
+      <select formControlName="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn" [disabled]="enrollmentForm.invalid">{{ isEditMode ? 'Update' : 'Create' }}</button>
+      <a class="btn secondary" routerLink="/enrollments">Cancel</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,21 @@
+<div class="page">
+  <h2>{{ isEditMode ? 'Edit Student' : 'Add Student' }}</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="form">
+    <label>Full name</label>
+    <input type="text" formControlName="fullName">
+    <div class="field-error" *ngIf="studentForm.get('fullName')?.invalid && studentForm.get('fullName')?.touched">Full name is required (2 to 100 characters).</div>
+
+    <label>Email</label>
+    <input type="email" formControlName="email">
+    <div class="field-error" *ngIf="studentForm.get('email')?.invalid && studentForm.get('email')?.touched">A valid email is required.</div>
+
+    <label>Birth date</label>
+    <input type="date" formControlName="birthDate">
+
+    <div class="actions">
+      <button type="submit" class="btn" [disabled]="studentForm.invalid">{{ isEditMode ? 'Update' : 'Create' }}</button>
+      <a class="btn secondary" routerLink="/students">Cancel</a>
+    </div>
+  </form>
+</div>

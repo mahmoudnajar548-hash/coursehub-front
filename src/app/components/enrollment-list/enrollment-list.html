@@ -1,0 +1,26 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Enrollments</h2>
+    <a class="btn" routerLink="/enrollments/add">Add Enrollment</a>
+  </div>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <table class="table" *ngIf="enrollments.length > 0">
+    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Progress</th><th>Status</th><th>Enrolled at</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of enrollments">
+        <td>{{ e.id }}</td>
+        <td>{{ e.student?.fullName }}</td>
+        <td>{{ e.course?.title }}</td>
+        <td>{{ e.progress }}%</td>
+        <td [ngClass]="e.status.toLowerCase()">{{ e.status }}</td>
+        <td>{{ e.enrolledAt | date:'short' }}</td>
+        <td class="actions">
+          <a class="btn small secondary" [routerLink]="['/enrollments/edit', e.id]">Edit</a>
+          <button class="btn small danger" (click)="deleteEnrollment(e.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="enrollments.length === 0 && !errorMessage">No enrollments found.</p>
+</div>

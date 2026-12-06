@@ -1,0 +1,23 @@
+<div class="page">
+  <h2>{{ isEditMode ? 'Edit Category' : 'Add Category' }}</h2>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="form">
+    <label>Name</label>
+    <input type="text" formControlName="name">
+    <div class="field-error" *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+      Name is required (2 to 80 characters).
+    </div>
+
+    <label>Description</label>
+    <textarea formControlName="description" rows="3"></textarea>
+    <div class="field-error" *ngIf="categoryForm.get('description')?.invalid && categoryForm.get('description')?.touched">
+      Description must not exceed 255 characters.
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn" [disabled]="categoryForm.invalid">{{ isEditMode ? 'Update' : 'Create' }}</button>
+      <a class="btn secondary" routerLink="/categories">Cancel</a>
+    </div>
+  </form>
+</div>
